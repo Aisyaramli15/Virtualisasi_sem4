@@ -1,0 +1,11 @@
+services:
+  app:
+    build: ./app
+  redis:
+    image: redis:alpine
+  nginx:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "80:80"
